@@ -11,8 +11,9 @@ without notes.
 2. Walk through what changed and why.
 3. Commit and push only after the owner understands it and approves.
 
-**Status:** step 1 is done and CI is green. Step 2 is built and under review. The
-restructure below is still to do.
+**Status:** step 1 is done and CI is green. Step 2 is built and pushed.
+Step 3 has an AI-drafted answer key waiting for hand review. The restructure below
+is still to do.
 
 ## Steps
 
@@ -20,7 +21,7 @@ restructure below is still to do.
 |---|---|---|---|
 | 1 | Folders, field list, offline tests in CI | CI is green on GitHub | Why should CI not depend on a live model yet? |
 | 2 | About 20 synthetic loan documents, some messy | Each has a note on what makes it tricky | Which real-world failure does each document represent? |
-| 3 | Answer key, labelled by hand | Every document is labelled and a sample rechecked a day later | Why must AI not write the labels? |
+| 3 | Answer key, drafted by AI and corrected by hand | Every document is reviewed by hand and a sample rechecked a day later | What can go wrong when AI drafts the labels, and how does the review guard against it? |
 | 4 | Extraction script: strict JSON, schema check, prompt version, latency and token use per run | One command produces output for all documents | Why is malformed output a separate failure from a wrong value? |
 | 5 | Precision and recall per field, run several times to see variation | There is a baseline, and the worst field is explained | When does a made-up value hurt precision but not recall? |
 | 6 | Results in Postgres, checked with SQL | SQL and Python totals agree | What can SQL catch that the scorer cannot? |
@@ -85,5 +86,5 @@ Known problems, each reproduced:
 ## Rules
 
 - Never publish a number that was not measured.
-- AI may write code. Labels and review are done by hand.
+- AI may write code and draft labels. A label counts only after a person has checked it.
 - Log what broke and what it taught.
