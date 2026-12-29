@@ -1,0 +1,17 @@
+LOAN AGREEMENT AND PAYMENT BREAKDOWN
+
+Lender:    Orchard Lane Finance
+Borrower:  Beatriz Fonseca
+
+Your loan at a glance
+
+  Cash paid into your account            $17,460.00
+  Arrangement fee (kept by Lender)          $540.00
+  Loan amount                            $18,000.00
+  Interest over the full term             $2,700.00
+  Total you will repay                   $20,700.00
+
+You will make 36 monthly payments of $575.00. Interest is a flat 5% per year,
+calculated on the loan amount and not on the reducing balance.
+
+The loan starts on 7 August 2026 and its term is 36 months.

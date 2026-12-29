@@ -1,0 +1,16 @@
+CONSUMER LOAN AGREEMENT
+
+Lender: Silverbrook Finance Company        Borrower: Marcus Thibodeaux
+
+KEY RATES AND CHARGES
+  Annual Percentage Rate (APR), including fees ............ 13.87%
+  Contract interest rate .................................. 11.99%
+  Default interest rate ................................... 18.00%
+  Autopay discount (not selected by Borrower) .............. 0.50%
+  Origination fee, as a share of the loan amount ........... 3.00%
+
+The loan amount is $15,000.00. Interest accrues on unpaid principal at the
+contract interest rate. The default interest rate applies only while a payment is
+more than 30 days overdue.
+
+The loan starts on June 1, 2026 and runs for 36 months.

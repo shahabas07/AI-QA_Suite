@@ -1,0 +1,17 @@
+STANDARD LOAN AGREEMENT                                   Form LA-7 (rev. 3)
+
+Lender:          [LENDER NAME]
+Borrower:        [BORROWER FULL LEGAL NAME]
+Loan amount:     $[__________]
+Interest rate:   [____]% per annum
+Start date:      [DD/MM/YYYY]
+Term:            [____] months
+
+How to complete this form
+Fill in every field in capital letters. For example, a loan of $10,000.00 at 5.00%
+per annum starting on 01/01/2026 for 12 months would be entered as shown in the
+guidance booklet.
+
+This form is not valid until it has been completed and signed by both parties.
+
+Lender signature: ____________________    Borrower signature: ____________________

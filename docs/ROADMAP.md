@@ -11,7 +11,8 @@ without notes.
 2. Walk through what changed and why.
 3. Commit and push only after the owner understands it and approves.
 
-**Status:** step 1 is built and under review. The restructure below comes next.
+**Status:** step 1 is done and CI is green. Step 2 is built and under review. The
+restructure below is still to do.
 
 ## Steps
 
@@ -64,7 +65,7 @@ history after that.
 | `utils/api_client.py` (OpenRouter) | Remove; a Claude client is written in `src/` in step 4 |
 | `README.md` | Rewrite for the loan document evaluator |
 | `requirements.txt` | Drop unused packages; the Claude SDK is added in step 4 |
-| `.github/workflows/ping.yml` | Keep for now: it triggers a workflow in another repo |
+| `.github/workflows/ping.yml` | Removed in step 2: no longer needed, and failing |
 
 Ideas worth reusing: calling the model once per session, and keeping prompts in
 files.
