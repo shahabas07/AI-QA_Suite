@@ -1,0 +1,14 @@
+FACILITY SUMMARY SHEET                                  Ref: BRX-20417
+
++---------------------+------------------------------------+
+| Borrower            | Tidewell Ceramics Ltd              |
+| Lender              | Brixham Commercial Finance plc     |
+| Facility type       | Unsecured term loan                |
+| Loan amount         | GBP 150,000.00                     |
+| Interest rate       | 7.10% per annum, fixed             |
+| Start date          | 1 April 2026                       |
+| Term                | 7 years                            |
+| Repayment           | Quarterly in arrears               |
++---------------------+------------------------------------+
+
+This sheet forms part of the loan agreement between the parties named above.

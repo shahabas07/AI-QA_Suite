@@ -1,0 +1,17 @@
+VARIABLE RATE LOAN AGREEMENT
+
+Lender:          Kestrel & Vane Bank
+Borrower:        Eleni Papadakis
+Loan amount:     EUR 95,000.00
+Start date:      11 May 2026
+Term:            15 years
+
+Interest rate
+The interest rate is the Reference Rate plus a margin of 2.75% per annum. The rate
+is reset on 1 January and 1 July each year.
+
+"Reference Rate" means the base lending rate published by the Lender on its
+website on each reset date.
+
+For illustration only: if the Reference Rate were 3.00%, the interest rate would
+be 5.75% per annum. The interest rate will never be lower than 3.25% per annum.
