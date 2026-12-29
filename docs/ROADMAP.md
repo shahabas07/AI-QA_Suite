@@ -14,8 +14,9 @@ without notes.
 **Status:** step 1 is done and CI is green. Step 2 is built and merged.
 Step 3 has an AI-drafted answer key that the owner has reviewed by hand; a sample
 is still to be rechecked a day later. Step 4 is built
-and has produced output for all 20 documents; it is under review. The restructure
-below is still to do.
+and has produced output for all 20 documents. Step 5 has a tested scorer and one
+run each of two models; it needs more runs before a baseline is saved. The
+restructure below is still to do.
 
 ## Steps
 
@@ -43,7 +44,8 @@ CTF practice runs alongside.
 
 - Free models on OpenRouter, because the project has no API budget. The Claude API needs paid credits, which a Claude Pro plan does not include.
 - Start with NVIDIA Nemotron 3.5 Super (`nvidia/nemotron-3.5-super-vl:free`). It supports strict JSON and answered when three other free models, GLM-5.3 included, were too busy.
-- Compare it with another free model in step 8.
+- Also score a much smaller model, LFM 3 1.7B (`liquid/lfm-3-1.7b:free`), because Nemotron made no mistakes in its first scored run and a perfect score leaves nothing to improve.
+- Compare the two in step 8.
 - Free use is limited to 50 requests a day, so two full runs of 20 documents. Plan repeated runs over several days.
 - Free models can change or disappear. Every run records the model and provider that answered.
 - Free providers may keep what they are sent. Only made-up documents may be used.
