@@ -38,7 +38,7 @@ REPORTS = ROOT / "reports"
 URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "nvidia/nemotron-3.5-super-vl:free"
 EFFORT = "medium"
-MAX_TOKENS = 16000  # the model's thinking counts towards this too
+MAX_TOKENS = 8000  # low enough for small models; the model's thinking counts towards this too
 TIMEOUT = 180  # seconds
 WORKERS = 4  # documents in progress at the same time
 SECONDS_BETWEEN_REQUESTS = 3.5  # stays under 20 a minute
@@ -161,6 +161,7 @@ def run(session, documents, prompt_name, output, model=MODEL):
         "started": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "model": model,
         "effort": EFFORT,
+        "max_tokens": MAX_TOKENS,
         "prompt": prompt_name,
         # Changes if anyone edits the prompt without giving it a new version.
         "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:12],
