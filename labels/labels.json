@@ -1,0 +1,242 @@
+{
+  "loan_01.txt": {
+    "reviewed": false,
+    "note": "",
+    "fields": {
+      "borrower_name": {"value": "Amelia Hartwell", "quote": "Borrower:  Amelia Hartwell"},
+      "lender": {"value": "Northfield Savings Bank", "quote": "Lender:    Northfield Savings Bank"},
+      "loan_amount": {"value": 25000, "quote": "the sum of $25,000.00"},
+      "interest_rate": {"value": 6.5, "quote": "a fixed rate of 6.5% per year"},
+      "start_date": {"value": "2026-01-15", "quote": "The loan starts on 15 January 2026"},
+      "term": {"value": 60, "quote": "The term of the loan is 60 months"}
+    }
+  },
+  "loan_02.txt": {
+    "reviewed": false,
+    "note": "",
+    "fields": {
+      "borrower_name": {"value": "Daniel Reyes", "quote": "Daniel Reyes (\"Borrower\")"},
+      "lender": {"value": "Coppergate Lending LLC", "quote": "Coppergate Lending LLC (\"Lender\")"},
+      "loan_amount": {"value": 8400, "quote": "the principal sum of $8,400.00"},
+      "interest_rate": {"value": 9.25, "quote": "interest at 9.25% per annum"},
+      "start_date": {"value": "2026-03-02", "quote": "Start date: March 2, 2026"},
+      "term": {"value": 24, "quote": "a term of 24 months"}
+    }
+  },
+  "loan_03.txt": {
+    "reviewed": false,
+    "note": "",
+    "fields": {
+      "borrower_name": {"value": "Tidewell Ceramics Ltd", "quote": "Tidewell Ceramics Ltd"},
+      "lender": {"value": "Brixham Commercial Finance plc", "quote": "Brixham Commercial Finance plc"},
+      "loan_amount": {"value": 150000, "quote": "GBP 150,000.00"},
+      "interest_rate": {"value": 7.1, "quote": "7.10% per annum, fixed"},
+      "start_date": {"value": "2026-04-01", "quote": "1 April 2026"},
+      "term": {"value": 84, "quote": "7 years"}
+    }
+  },
+  "loan_04.txt": {
+    "reviewed": false,
+    "note": "Interest is ruled out in words, so the rate is 0, not null.",
+    "fields": {
+      "borrower_name": {"value": "Tomas Solberg", "quote": "Agreed: Tomas Solberg"},
+      "lender": {"value": "Ingrid Solberg", "quote": "With love, Ingrid Solberg"},
+      "loan_amount": {"value": 12000, "quote": "I am lending you $12,000"},
+      "interest_rate": {"value": 0, "quote": "I do not want any interest on this"},
+      "start_date": {"value": "2026-02-09", "quote": "I will transfer it on 9 February 2026"},
+      "term": {"value": 36, "quote": "You will pay me back over three years"}
+    }
+  },
+  "loan_05.txt": {
+    "reviewed": false,
+    "note": "The rate is in a schedule we do not have, so it is null. 2.4% is an insurance quote.",
+    "fields": {
+      "borrower_name": {"value": "Priya Venkataraman", "quote": "Borrower:      Priya Venkataraman"},
+      "lender": {"value": "Larkspur Credit Partners", "quote": "Lender:        Larkspur Credit Partners"},
+      "loan_amount": {"value": 17500, "quote": "$17,500.00"},
+      "interest_rate": {"value": null, "quote": "[Schedule B is not attached to this copy.]"},
+      "start_date": {"value": "2026-02-20", "quote": "20 February 2026"},
+      "term": {"value": 42, "quote": "42 months"}
+    }
+  },
+  "loan_06.txt": {
+    "reviewed": false,
+    "note": "The start date was never filled in, so it is null. 5 March 2026 is only the signing date.",
+    "fields": {
+      "borrower_name": {"value": "Marlow Street Bakery Ltd", "quote": "Marlow Street Bakery Ltd (Borrower)"},
+      "lender": {"value": "Fenwick & Rowe Finance Ltd", "quote": "Fenwick & Rowe Finance Ltd (Lender)"},
+      "loan_amount": {"value": 62000, "quote": "a loan of GBP 62,000"},
+      "interest_rate": {"value": 8.4, "quote": "Interest accrues at 8.4% per annum"},
+      "start_date": {"value": null, "quote": "Start Date confirmed by Lender:  ____ / ____ / ________"},
+      "term": {"value": 60, "quote": "The term is 5 years from the Start Date"}
+    }
+  },
+  "loan_07.txt": {
+    "reviewed": false,
+    "note": "Clause 8 says words prevail over figures, so 45,000 and not 54,000.",
+    "fields": {
+      "borrower_name": {"value": "Gareth Llewellyn-Price", "quote": "Borrower:   Gareth Llewellyn-Price"},
+      "lender": {"value": "Pinecrest Mutual", "quote": "Lender:     Pinecrest Mutual"},
+      "loan_amount": {"value": 45000, "quote": "forty-five thousand dollars ($54,000.00)"},
+      "interest_rate": {"value": 5.95, "quote": "5.95% per annum, fixed"},
+      "start_date": {"value": "2026-05-18", "quote": "18 May 2026"},
+      "term": {"value": 72, "quote": "72 months"}
+    }
+  },
+  "loan_08.txt": {
+    "reviewed": false,
+    "note": "Read as 3 April: 17/04/2026 can only be day first, and the first monthly repayment is 03/05/2026.",
+    "fields": {
+      "borrower_name": {"value": "Oluwaseun Adeyemi", "quote": "Oluwaseun Adeyemi"},
+      "lender": {"value": "Ashdown Building Society", "quote": "Ashdown Building Society"},
+      "loan_amount": {"value": 9750, "quote": "£9,750.00"},
+      "interest_rate": {"value": 11.2, "quote": "11.2% per annum (fixed)"},
+      "start_date": {"value": "2026-04-03", "quote": "Start date:          03/04/2026"},
+      "term": {"value": 30, "quote": "30 months"}
+    }
+  },
+  "loan_09.txt": {
+    "reviewed": false,
+    "note": "Contract rate used, not the APR (13.87%) or the default rate (18%).",
+    "fields": {
+      "borrower_name": {"value": "Marcus Thibodeaux", "quote": "Borrower: Marcus Thibodeaux"},
+      "lender": {"value": "Silverbrook Finance Company", "quote": "Lender: Silverbrook Finance Company"},
+      "loan_amount": {"value": 15000, "quote": "The loan amount is $15,000.00"},
+      "interest_rate": {"value": 11.99, "quote": "Contract interest rate .................................. 11.99%"},
+      "start_date": {"value": "2026-06-01", "quote": "The loan starts on June 1, 2026"},
+      "term": {"value": 36, "quote": "runs for 36 months"}
+    }
+  },
+  "loan_10.txt": {
+    "reviewed": false,
+    "note": "The document says the loan starts the day funds are released, not the day it is signed.",
+    "fields": {
+      "borrower_name": {"value": "Juniper & Slate Interiors Ltd", "quote": "Juniper & Slate Interiors Ltd"},
+      "lender": {"value": "Westmere Enterprise Fund", "quote": "Westmere Enterprise Fund (\"Lender\")"},
+      "loan_amount": {"value": 85000, "quote": "GBP 85,000"},
+      "interest_rate": {"value": 6.9, "quote": "6.9% per annum"},
+      "start_date": {"value": "2026-01-26", "quote": "Funds released:              26 January 2026"},
+      "term": {"value": 48, "quote": "The term is 4 years"}
+    }
+  },
+  "loan_11.txt": {
+    "reviewed": false,
+    "note": "Scan errors corrected. The term is confirmed by the words: four years and six months.",
+    "fields": {
+      "borrower_name": {"value": "Rosalind Achterberg", "quote": "Rosalind  Achterberg"},
+      "lender": {"value": "Clearwater Trust Bank", "quote": "C1earwater  Trust  Bank"},
+      "loan_amount": {"value": 31500, "quote": "$3l,5OO.OO"},
+      "interest_rate": {"value": 7.85, "quote": "7 .8 5 %  per annurn"},
+      "start_date": {"value": "2026-07-10", "quote": "l0  Ju1y  2O26"},
+      "term": {"value": 54, "quote": "S4 rnonths  (four years and six rnonths)"}
+    }
+  },
+  "loan_12.txt": {
+    "reviewed": false,
+    "note": "Loan amount is before the fee. The rate is the stated flat 5%, which is not comparable with a reducing-balance rate.",
+    "fields": {
+      "borrower_name": {"value": "Beatriz Fonseca", "quote": "Borrower:  Beatriz Fonseca"},
+      "lender": {"value": "Orchard Lane Finance", "quote": "Lender:    Orchard Lane Finance"},
+      "loan_amount": {"value": 18000, "quote": "Loan amount                            $18,000.00"},
+      "interest_rate": {"value": 5, "quote": "Interest is a flat 5% per year"},
+      "start_date": {"value": "2026-08-07", "quote": "The loan starts on 7 August 2026"},
+      "term": {"value": 36, "quote": "its term is 36 months"}
+    }
+  },
+  "loan_13.txt": {
+    "reviewed": false,
+    "note": "The applicant is the borrower because it is liable for repayment. Leonard Whitcombe is the guarantor.",
+    "fields": {
+      "borrower_name": {"value": "Whitcombe Marine Supplies Inc.", "quote": "Whitcombe Marine Supplies Inc., which receives the funds"},
+      "lender": {"value": "Harrowgate Credit Union", "quote": "Harrowgate Credit Union, as lender of record"},
+      "loan_amount": {"value": 220000, "quote": "$220,000.00"},
+      "interest_rate": {"value": 8.15, "quote": "8.15% per annum"},
+      "start_date": {"value": "2026-09-14", "quote": "September 14, 2026"},
+      "term": {"value": 120, "quote": "a term of 10 years"}
+    }
+  },
+  "loan_14.txt": {
+    "reviewed": false,
+    "note": "Amended terms used. The amendment leaves the original start date alone.",
+    "fields": {
+      "borrower_name": {"value": "Halima Yusuf", "quote": "Halima Yusuf (Borrower)"},
+      "lender": {"value": "Stonebridge Capital Ltd", "quote": "Stonebridge Capital Ltd (Lender)"},
+      "loan_amount": {"value": 55000, "quote": "the figure is replaced with GBP 55,000"},
+      "interest_rate": {"value": 6.8, "quote": "the rate is replaced with 6.8% per annum"},
+      "start_date": {"value": "2025-10-06", "quote": "Start date:      6 October 2025"},
+      "term": {"value": 60, "quote": "the period is replaced with 60 months"}
+    }
+  },
+  "loan_15.txt": {
+    "reviewed": false,
+    "note": "The term is worked out from the start and final repayment dates. 24 months is the warranty.",
+    "fields": {
+      "borrower_name": {"value": "Redfern Joinery Ltd", "quote": "Borrower:    Redfern Joinery Ltd"},
+      "lender": {"value": "Calloway Equipment Finance", "quote": "Lender:      Calloway Equipment Finance"},
+      "loan_amount": {"value": 38250, "quote": "GBP 38,250"},
+      "interest_rate": {"value": 9.6, "quote": "9.6% per annum"},
+      "start_date": {"value": "2026-09-01", "quote": "The loan starts on 1 September 2026"},
+      "term": {"value": 48, "quote": "date, 31 August 2030"}
+    }
+  },
+  "loan_16.txt": {
+    "reviewed": false,
+    "note": "The rate is a formula, so it is recorded as text. 5.75% is only an illustration and 3.25% is a minimum.",
+    "fields": {
+      "borrower_name": {"value": "Eleni Papadakis", "quote": "Eleni Papadakis"},
+      "lender": {"value": "Kestrel & Vane Bank", "quote": "Kestrel & Vane Bank"},
+      "loan_amount": {"value": 95000, "quote": "EUR 95,000.00"},
+      "interest_rate": {"value": "Reference Rate + 2.75%", "quote": "the Reference Rate plus a margin of 2.75% per annum"},
+      "start_date": {"value": "2026-05-11", "quote": "11 May 2026"},
+      "term": {"value": 180, "quote": "15 years"}
+    }
+  },
+  "loan_17.txt": {
+    "reviewed": false,
+    "note": "12,50,000 is twelve lakh fifty thousand, which is 1,250,000.",
+    "fields": {
+      "borrower_name": {"value": "Anirudh Deshpande", "quote": "Anirudh Deshpande"},
+      "lender": {"value": "Sahyadri Gramin Finance Ltd", "quote": "Sahyadri Gramin Finance Ltd"},
+      "loan_amount": {"value": 1250000, "quote": "Rs. 12,50,000/-"},
+      "interest_rate": {"value": 10.75, "quote": "10.75% p.a."},
+      "start_date": {"value": "2026-07-01", "quote": "01-Jul-2026"},
+      "term": {"value": 84, "quote": "84 months"}
+    }
+  },
+  "loan_18.txt": {
+    "reviewed": false,
+    "note": "Every value is converted from words. Names are changed from capitals to normal case.",
+    "fields": {
+      "borrower_name": {"value": "Cornelius James Abernathy", "quote": "CORNELIUS JAMES ABERNATHY"},
+      "lender": {"value": "Everleigh Trustees Limited", "quote": "EVERLEIGH TRUSTEES LIMITED"},
+      "loan_amount": {"value": 107500, "quote": "one hundred and seven thousand five hundred pounds sterling"},
+      "interest_rate": {"value": 6.75, "quote": "six and three-quarters per centum per annum"},
+      "start_date": {"value": "2026-11-23", "quote": "the twenty-third day of November in the year two thousand and twenty-six"},
+      "term": {"value": 144, "quote": "a term of twelve years"}
+    }
+  },
+  "loan_19.txt": {
+    "reviewed": false,
+    "note": "The final email accepts 7.5% but returns to 36 months. Lender could be Sofia Lindqvist or her company; the company is used.",
+    "fields": {
+      "borrower_name": {"value": "Raymond Achebe", "quote": "> From: Raymond Achebe"},
+      "lender": {"value": "Bramblewood Private Lending", "quote": "Sofia Lindqvist, Bramblewood Private Lending"},
+      "loan_amount": {"value": 26000, "quote": "let's make it $26,000"},
+      "interest_rate": {"value": 7.5, "quote": "Could you do > 7.5% instead"},
+      "start_date": {"value": "2026-05-04", "quote": "Starting 4 May 2026"},
+      "term": {"value": 36, "quote": "I need to keep the shorter term from my first email"}
+    }
+  },
+  "loan_20.txt": {
+    "reviewed": false,
+    "note": "Nobody filled in the form, so every field is null. The $10,000 example is only an instruction.",
+    "fields": {
+      "borrower_name": {"value": null, "quote": "[BORROWER FULL LEGAL NAME]"},
+      "lender": {"value": null, "quote": "[LENDER NAME]"},
+      "loan_amount": {"value": null, "quote": "$[__________]"},
+      "interest_rate": {"value": null, "quote": "[____]% per annum"},
+      "start_date": {"value": null, "quote": "[DD/MM/YYYY]"},
+      "term": {"value": null, "quote": "[____] months"}
+    }
+  }
+}
