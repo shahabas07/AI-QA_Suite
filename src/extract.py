@@ -198,6 +198,7 @@ def main():
     parser = argparse.ArgumentParser(description="Extract loan terms with a model on OpenRouter.")
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--prompt", default="extract_v1", help="a file name in prompts/, without .txt")
+    parser.add_argument("--output", type=Path, help="where to save the run (default: a new file in reports/)")
     parser.add_argument("--limit", type=int, help="only the first N documents")
     args = parser.parse_args()
 
@@ -209,11 +210,11 @@ def main():
     session.headers["Authorization"] = f"Bearer {key}"
 
     documents = sorted(DOCUMENTS.glob("*.txt"))[:args.limit]
-    output = REPORTS / f"extract_{datetime.now():%Y%m%d_%H%M%S}.json"
+    output = args.output or REPORTS / f"extract_{datetime.now():%Y%m%d_%H%M%S}.json"
     try:
         report = run(session, documents, args.prompt, output, args.model)
     except StopRun as problem:
-        saved = f"\nFinished documents are in {output.relative_to(ROOT)}" if output.exists() else ""
+        saved = f"\nFinished documents are in {output}" if output.exists() else ""
         sys.exit(f"{problem}{saved}")
 
     results = report["results"].values()
@@ -221,7 +222,7 @@ def main():
     print("\n" + ", ".join(f"{statuses.count(s)} {s}" for s in dict.fromkeys(statuses)))
     print(f"Tokens: {sum(r['input_tokens'] or 0 for r in results)} in, "
           f"{sum(r['output_tokens'] or 0 for r in results)} out")
-    print(f"Saved to {output.relative_to(ROOT)}")
+    print(f"Saved to {output}")
     if set(statuses) != {"ok"}:
         sys.exit(1)
 

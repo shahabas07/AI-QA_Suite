@@ -1,0 +1,1 @@
+Read the loan document and fill in all six fields. Every field must have a value, so never leave one empty. If you cannot find a value, give your best estimate. Use the first figure you see for each field.
