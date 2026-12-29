@@ -15,8 +15,9 @@ without notes.
 Step 3 has an AI-drafted answer key that the owner has reviewed by hand; a sample
 is still to be rechecked a day later. Step 4 is built
 and has produced output for all 20 documents. Step 5 has a tested scorer and one
-run each of two models; it needs more runs before a baseline is saved. The
-restructure below is still to do.
+run each of two models; it needs more runs before a baseline is saved. Step 6 is
+built: SQL and Python agree on those two runs. The restructure below is still to
+do.
 
 ## Steps
 
