@@ -17,4 +17,4 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements.txt
       # Only tests that need no API key. The live model tests join in Milestone 7.
-      - run: pytest tests/test_setup.py tests/test_documents.py tests/test_labels.py -v -rs
+      - run: pytest tests/test_setup.py tests/test_documents.py tests/test_labels.py tests/test_extract.py -v -rs

@@ -1,6 +1,6 @@
 {
   "loan_01.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "",
     "fields": {
       "borrower_name": {"value": "Amelia Hartwell", "quote": "Borrower:  Amelia Hartwell"},
@@ -12,7 +12,7 @@
     }
   },
   "loan_02.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "",
     "fields": {
       "borrower_name": {"value": "Daniel Reyes", "quote": "Daniel Reyes (\"Borrower\")"},
@@ -24,7 +24,7 @@
     }
   },
   "loan_03.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "",
     "fields": {
       "borrower_name": {"value": "Tidewell Ceramics Ltd", "quote": "Tidewell Ceramics Ltd"},
@@ -36,7 +36,7 @@
     }
   },
   "loan_04.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Interest is ruled out in words, so the rate is 0, not null.",
     "fields": {
       "borrower_name": {"value": "Tomas Solberg", "quote": "Agreed: Tomas Solberg"},
@@ -48,7 +48,7 @@
     }
   },
   "loan_05.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "The rate is in a schedule we do not have, so it is null. 2.4% is an insurance quote.",
     "fields": {
       "borrower_name": {"value": "Priya Venkataraman", "quote": "Borrower:      Priya Venkataraman"},
@@ -60,7 +60,7 @@
     }
   },
   "loan_06.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "The start date was never filled in, so it is null. 5 March 2026 is only the signing date.",
     "fields": {
       "borrower_name": {"value": "Marlow Street Bakery Ltd", "quote": "Marlow Street Bakery Ltd (Borrower)"},
@@ -72,7 +72,7 @@
     }
   },
   "loan_07.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Clause 8 says words prevail over figures, so 45,000 and not 54,000.",
     "fields": {
       "borrower_name": {"value": "Gareth Llewellyn-Price", "quote": "Borrower:   Gareth Llewellyn-Price"},
@@ -84,7 +84,7 @@
     }
   },
   "loan_08.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Read as 3 April: 17/04/2026 can only be day first, and the first monthly repayment is 03/05/2026.",
     "fields": {
       "borrower_name": {"value": "Oluwaseun Adeyemi", "quote": "Oluwaseun Adeyemi"},
@@ -96,7 +96,7 @@
     }
   },
   "loan_09.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Contract rate used, not the APR (13.87%) or the default rate (18%).",
     "fields": {
       "borrower_name": {"value": "Marcus Thibodeaux", "quote": "Borrower: Marcus Thibodeaux"},
@@ -108,7 +108,7 @@
     }
   },
   "loan_10.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "The document says the loan starts the day funds are released, not the day it is signed.",
     "fields": {
       "borrower_name": {"value": "Juniper & Slate Interiors Ltd", "quote": "Juniper & Slate Interiors Ltd"},
@@ -120,7 +120,7 @@
     }
   },
   "loan_11.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Scan errors corrected. The term is confirmed by the words: four years and six months.",
     "fields": {
       "borrower_name": {"value": "Rosalind Achterberg", "quote": "Rosalind  Achterberg"},
@@ -132,7 +132,7 @@
     }
   },
   "loan_12.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Loan amount is before the fee. The rate is the stated flat 5%, which is not comparable with a reducing-balance rate.",
     "fields": {
       "borrower_name": {"value": "Beatriz Fonseca", "quote": "Borrower:  Beatriz Fonseca"},
@@ -144,7 +144,7 @@
     }
   },
   "loan_13.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "The applicant is the borrower because it is liable for repayment. Leonard Whitcombe is the guarantor.",
     "fields": {
       "borrower_name": {"value": "Whitcombe Marine Supplies Inc.", "quote": "Whitcombe Marine Supplies Inc., which receives the funds"},
@@ -156,7 +156,7 @@
     }
   },
   "loan_14.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Amended terms used. The amendment leaves the original start date alone.",
     "fields": {
       "borrower_name": {"value": "Halima Yusuf", "quote": "Halima Yusuf (Borrower)"},
@@ -168,7 +168,7 @@
     }
   },
   "loan_15.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "The term is worked out from the start and final repayment dates. 24 months is the warranty.",
     "fields": {
       "borrower_name": {"value": "Redfern Joinery Ltd", "quote": "Borrower:    Redfern Joinery Ltd"},
@@ -180,7 +180,7 @@
     }
   },
   "loan_16.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "The rate is a formula, so it is recorded as text. 5.75% is only an illustration and 3.25% is a minimum.",
     "fields": {
       "borrower_name": {"value": "Eleni Papadakis", "quote": "Eleni Papadakis"},
@@ -192,7 +192,7 @@
     }
   },
   "loan_17.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "12,50,000 is twelve lakh fifty thousand, which is 1,250,000.",
     "fields": {
       "borrower_name": {"value": "Anirudh Deshpande", "quote": "Anirudh Deshpande"},
@@ -204,7 +204,7 @@
     }
   },
   "loan_18.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Every value is converted from words. Names are changed from capitals to normal case.",
     "fields": {
       "borrower_name": {"value": "Cornelius James Abernathy", "quote": "CORNELIUS JAMES ABERNATHY"},
@@ -216,7 +216,7 @@
     }
   },
   "loan_19.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "The final email accepts 7.5% but returns to 36 months. Lender could be Sofia Lindqvist or her company; the company is used.",
     "fields": {
       "borrower_name": {"value": "Raymond Achebe", "quote": "> From: Raymond Achebe"},
@@ -228,7 +228,7 @@
     }
   },
   "loan_20.txt": {
-    "reviewed": false,
+    "reviewed": true,
     "note": "Nobody filled in the form, so every field is null. The $10,000 example is only an instruction.",
     "fields": {
       "borrower_name": {"value": null, "quote": "[BORROWER FULL LEGAL NAME]"},

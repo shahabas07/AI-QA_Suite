@@ -11,9 +11,11 @@ without notes.
 2. Walk through what changed and why.
 3. Commit and push only after the owner understands it and approves.
 
-**Status:** step 1 is done and CI is green. Step 2 is built and pushed.
-Step 3 has an AI-drafted answer key waiting for hand review. The restructure below
-is still to do.
+**Status:** step 1 is done and CI is green. Step 2 is built and merged.
+Step 3 has an AI-drafted answer key that the owner has reviewed by hand; a sample
+is still to be rechecked a day later. Step 4 is built
+and has produced output for all 20 documents; it is under review. The restructure
+below is still to do.
 
 ## Steps
 
@@ -39,15 +41,18 @@ CTF practice runs alongside.
 
 ## Model choice
 
-- Claude API, called through the official Python SDK, replaces OpenRouter. It is billed separately from a Claude Pro plan.
-- Start with Claude Haiku 5.5 (`claude-haiku-5-5`), the low-cost model.
-- Compare it with Claude Sonnet 5.6 (`claude-sonnet-5-6`) in step 8. Keep the cheaper one unless the scores show a real gain.
-- The key lives in `.env` as `ANTHROPIC_API_KEY`, never in the repo. Needed from step 4.
+- Free models on OpenRouter, because the project has no API budget. The Claude API needs paid credits, which a Claude Pro plan does not include.
+- Start with NVIDIA Nemotron 3.5 Super (`nvidia/nemotron-3.5-super-vl:free`). It supports strict JSON and answered when three other free models, GLM-5.3 included, were too busy.
+- Compare it with another free model in step 8.
+- Free use is limited to 50 requests a day, so two full runs of 20 documents. Plan repeated runs over several days.
+- Free models can change or disappear. Every run records the model and provider that answered.
+- Free providers may keep what they are sent. Only made-up documents may be used.
+- The key lives in `.env` as `OPENROUTER_API_KEY`, never in the repo. Needed from step 4.
 
 ## Changes from the original plan
 
 - Latency, token use and repeated runs added to steps 4 and 5.
-- OpenRouter replaced by the Claude API (see Model choice).
+- OpenRouter kept, with a stricter client (see Model choice).
 - Tracing added as step 11.
 - Agent evaluation added as an option.
 - Security moved ahead of the API service and RAGAS.
@@ -63,9 +68,9 @@ history after that.
 |---|---|
 | `tests/test_ai_generator.py` | Remove |
 | `prompts.json`, `positivePrompts.json`, `NegativePrompts.json`, `ExpectationPrompts.json` | Remove |
-| `utils/api_client.py` (OpenRouter) | Remove; a Claude client is written in `src/` in step 4 |
+| `utils/api_client.py` (OpenRouter) | Remove; replaced by `src/extract.py` in step 4 |
 | `README.md` | Rewrite for the loan document evaluator |
-| `requirements.txt` | Drop unused packages; the Claude SDK is added in step 4 |
+| `requirements.txt` | Drop unused packages |
 | `.github/workflows/ping.yml` | Removed in step 2: no longer needed, and failing |
 
 Ideas worth reusing: calling the model once per session, and keeping prompts in

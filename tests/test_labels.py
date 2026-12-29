@@ -3,39 +3,15 @@
 These tests cannot tell whether a value is right. Only a person's review can.
 """
 import json
-from datetime import date
 from pathlib import Path
 
 import pytest
 
-from src.fields import LOAN_FIELDS
+from src.fields import LOAN_FIELDS, is_valid
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCUMENTS = ROOT / "data" / "documents"
 LABELS = json.loads((ROOT / "labels" / "labels.json").read_text(encoding="utf-8"))
-
-
-def is_number(value):
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
-
-
-def is_valid(field, value):
-    if value is None:
-        return True
-    if field == "loan_amount":
-        return is_number(value) and value > 0
-    if field == "interest_rate":
-        if isinstance(value, str):  # a formula, not a number typed in quotes
-            return "Rate" in value
-        return is_number(value) and 0 <= value < 100
-    if field == "term":
-        return type(value) is int and value > 0
-    if field == "start_date":
-        try:
-            return date.fromisoformat(value).isoformat() == value
-        except (TypeError, ValueError):
-            return False
-    return isinstance(value, str) and value != "" and value == value.strip()
 
 
 def test_every_document_has_labels():
