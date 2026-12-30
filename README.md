@@ -50,6 +50,7 @@ it, and answered 54,000.
 | AI judge for summaries, checked against a person | [src/judge.py](src/judge.py) |
 | Attacks, removal of personal numbers, tenant isolation | [src/security.py](src/security.py), [src/redact.py](src/redact.py) |
 | Tracing from a score to the model call | [src/trace.py](src/trace.py) |
+| Document search, scored with RAGAS | [src/search.py](src/search.py) |
 | Web API with Postman tests | [src/api.py](src/api.py), [postman/](postman/) |
 
 ## Run it

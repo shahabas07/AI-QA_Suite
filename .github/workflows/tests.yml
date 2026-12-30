@@ -30,3 +30,18 @@ jobs:
       - run: pip install -r requirements-judge.txt -r requirements-api.txt
       # Only tests that need no API key. The live model runs in quality-gate.yml.
       - run: pytest -v -rs
+
+  # RAGAS cannot share an environment with DeepEval, so it has a job of its own.
+  search-tests:
+    runs-on: ubuntu-latest
+    env:
+      NEEDS_RAGAS: "1"
+      RAGAS_DO_NOT_TRACK: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-retrieval.txt
+      - run: pytest tests/test_search.py -v -rs
+      - run: python -m src.search evaluate
