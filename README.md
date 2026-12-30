@@ -20,6 +20,21 @@ answer is scored, attacked, traced and checked before anyone is told to rely on 
 | **2 independent scorers** | Python and SQL agree on every count |
 | **1 clear recommendation** | Do not use the answers without a person checking them. [Here is why](docs/TEST_PLAN.md) |
 
+## See the verification results
+
+You don't have to install anything. Every check is recorded in
+**[GitHub Actions](https://github.com/shahabas07/AI-QA_Suite/actions)**:
+
+| Workflow | What it shows | When it runs |
+|---|---|---|
+| **Tests**, job `offline-tests` | Every automated test by name, including the SQL checks on a real Postgres | Every push |
+| **Tests**, job `search-tests` | The document search and its RAGAS scores | Every push |
+| **Quality gate** | A live model run on all 20 documents, its scores and mistakes, and pass or fail against the baseline | When a pull request changes something that can affect the answers, or by hand |
+
+Open a run, then a job, to read its log (GitHub asks you to sign in for that). Each quality gate run also keeps the
+model's raw answers as a download called `new-run`. The model comparison, attack and agent results were measured
+separately and are listed under [Results](#results).
+
 ## The mistake that explains the project
 
 One test contract contains these two lines, far apart:
