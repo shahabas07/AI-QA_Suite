@@ -20,12 +20,13 @@ jobs:
           --health-cmd pg_isready --health-interval 5s
           --health-timeout 5s --health-retries 10
     env:
+      DEEPEVAL_TELEMETRY_OPT_OUT: "YES"
       TEST_DATABASE_URL: postgresql://postgres:postgres@localhost:5432/postgres
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements-judge.txt
       # Only tests that need no API key. The live model runs in quality-gate.yml.
-      - run: pytest tests/test_setup.py tests/test_documents.py tests/test_labels.py tests/test_extract.py tests/test_score.py tests/test_database.py tests/test_gate.py tests/test_compare.py -v -rs
+      - run: pytest tests/test_setup.py tests/test_documents.py tests/test_labels.py tests/test_extract.py tests/test_score.py tests/test_database.py tests/test_gate.py tests/test_compare.py tests/test_judge.py -v -rs

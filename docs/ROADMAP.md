@@ -18,8 +18,9 @@ and has produced output for all 20 documents. Step 5 has a tested scorer and one
 run each of two models; it needs more runs before a baseline is saved. Step 6 is
 built: SQL and Python agree on those two runs. Step 7's gate is built and tested on
 simulated runs; it needs the baseline and one real failure. Step 8 can compare
-saved runs, but naming a winner needs three runs of each model. The restructure
-below is still to do.
+saved runs, but naming a winner needs three runs of each model. Step 9's
+judge is built, but the summaries, the hand scores and the judge's marks are still to
+come. The restructure below is still to do.
 
 ## Steps
 
