@@ -21,8 +21,9 @@ simulated runs; it needs the baseline and one real failure. Step 8 can compare
 saved runs, but naming a winner needs three runs of each model. Step 9's
 judge is built, but the summaries, the hand scores and the judge's marks are still to
 come. Step 10's defences are built
-and tested; the attacks still have to be run against the model. The restructure below
-is still to do.
+and tested; the attacks still have to be run against the model. Step 11 can trace
+a failure in the terminal; sending to a real Langfuse project is still to be tried.
+The restructure below is still to do.
 
 ## Steps
 

@@ -61,6 +61,11 @@ SCHEMA = {
 }
 
 
+def short_hash(text):
+    """A fingerprint that changes if the text changes."""
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:12]
+
+
 class StopRun(Exception):
     """A problem that would fail every document, such as a bad key."""
 
@@ -110,8 +115,11 @@ def extract(session, document_text, prompt, model=MODEL):
     """Send one document and return a record of what happened."""
     record = {"status": None, "values": None, "problem": None, "raw_reply": None,
               "seconds": None, "input_tokens": None, "output_tokens": None,
-              "served_by": None, "attempts": 0, "redacted": 0}
+              "served_by": None, "attempts": 0, "redacted": 0,
+              # For tracing: which call this was, what was sent, and how the model reasoned.
+              "reply_id": None, "sent_at": None, "document_sha256": None, "reasoning": None}
     document_text, record["redacted"] = redact(document_text)
+    record["document_sha256"] = short_hash(document_text)
     body = {
         "model": model,
         "max_tokens": MAX_TOKENS,
@@ -129,6 +137,7 @@ def extract(session, document_text, prompt, model=MODEL):
     for attempt in (1, 2):
         if attempt == 2:
             time.sleep(RETRY_WAIT)
+        record["sent_at"] = datetime.now(timezone.utc).isoformat(timespec="milliseconds")
         started = time.perf_counter()
         reply, problem = send(session, body)
         record.update(attempts=attempt, seconds=round(time.perf_counter() - started, 3))
@@ -144,7 +153,8 @@ def extract(session, document_text, prompt, model=MODEL):
     text, reason = message.get("content"), choice.get("finish_reason")
     record.update(
         input_tokens=usage.get("prompt_tokens"), output_tokens=usage.get("completion_tokens"),
-        served_by=f"{reply.get('model')} at {reply.get('provider')}", raw_reply=text)
+        served_by=f"{reply.get('model')} at {reply.get('provider')}", raw_reply=text,
+        reply_id=reply.get("id"), reasoning=message.get("reasoning"))
 
     if message.get("refusal") or reason == "content_filter":
         record.update(status="refused", problem="the model declined to answer")
@@ -166,7 +176,7 @@ def run(session, documents, prompt_name, output, model=MODEL):
         "max_tokens": MAX_TOKENS,
         "prompt": prompt_name,
         # Changes if anyone edits the prompt without giving it a new version.
-        "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest()[:12],
+        "prompt_sha256": short_hash(prompt),
         "results": {},
     }
     start_lock, stopped = threading.Lock(), threading.Event()

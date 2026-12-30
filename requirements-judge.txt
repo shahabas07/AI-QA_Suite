@@ -1,3 +1,5 @@
-# Extra packages for the AI judge (Milestone 9). Large, so kept apart from the rest.
+# Extra packages for the AI judge (Milestone 9) and tracing (Milestone 11).
+# Large, so kept apart from the rest.
 -r requirements.txt
 deepeval==4.3.7
+langfuse==5.4.0
