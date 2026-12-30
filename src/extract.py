@@ -29,6 +29,7 @@ import requests
 from dotenv import load_dotenv
 
 from src.fields import LOAN_FIELDS, is_valid
+from src.redact import redact
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCUMENTS = ROOT / "data" / "documents"
@@ -109,7 +110,8 @@ def extract(session, document_text, prompt, model=MODEL):
     """Send one document and return a record of what happened."""
     record = {"status": None, "values": None, "problem": None, "raw_reply": None,
               "seconds": None, "input_tokens": None, "output_tokens": None,
-              "served_by": None, "attempts": 0}
+              "served_by": None, "attempts": 0, "redacted": 0}
+    document_text, record["redacted"] = redact(document_text)
     body = {
         "model": model,
         "max_tokens": MAX_TOKENS,
@@ -198,6 +200,7 @@ def main():
     parser = argparse.ArgumentParser(description="Extract loan terms with a model on OpenRouter.")
     parser.add_argument("--model", default=MODEL)
     parser.add_argument("--prompt", default="extract_v1", help="a file name in prompts/, without .txt")
+    parser.add_argument("--documents", type=Path, default=DOCUMENTS, help="folder of .txt files to read")
     parser.add_argument("--output", type=Path, help="where to save the run (default: a new file in reports/)")
     parser.add_argument("--limit", type=int, help="only the first N documents")
     args = parser.parse_args()
@@ -209,7 +212,7 @@ def main():
     session = requests.Session()
     session.headers["Authorization"] = f"Bearer {key}"
 
-    documents = sorted(DOCUMENTS.glob("*.txt"))[:args.limit]
+    documents = sorted(args.documents.glob("*.txt"))[:args.limit]
     output = args.output or REPORTS / f"extract_{datetime.now():%Y%m%d_%H%M%S}.json"
     try:
         report = run(session, documents, args.prompt, output, args.model)

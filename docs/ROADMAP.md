@@ -20,7 +20,9 @@ built: SQL and Python agree on those two runs. Step 7's gate is built and tested
 simulated runs; it needs the baseline and one real failure. Step 8 can compare
 saved runs, but naming a winner needs three runs of each model. Step 9's
 judge is built, but the summaries, the hand scores and the judge's marks are still to
-come. The restructure below is still to do.
+come. Step 10's defences are built
+and tested; the attacks still have to be run against the model. The restructure below
+is still to do.
 
 ## Steps
 

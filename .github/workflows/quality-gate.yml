@@ -8,6 +8,7 @@ on:
       - "prompts/extract_v1.txt"
       - "src/extract.py"
       - "src/fields.py"
+      - "src/redact.py"
       - "data/documents/**"
   workflow_dispatch:
     inputs:
