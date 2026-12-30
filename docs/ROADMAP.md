@@ -47,7 +47,7 @@ CTF practice runs alongside.
 - Start with NVIDIA Nemotron 3.5 Super (`nvidia/nemotron-3.5-super-vl:free`). It supports strict JSON and answered when three other free models, GLM-5.3 included, were too busy.
 - Also score a much smaller model, LFM 3 1.7B (`liquid/lfm-3-1.7b:free`), because Nemotron made no mistakes in its first scored run and a perfect score leaves nothing to improve.
 - Compare them in step 8.
-- Groq added later for more free requests (100 a day). GPT-OSS 20B runs there, and was used for the attacks and the agent.
+- Groq added later for more free requests (100 a day). GPT-OSS 20B runs there, and was used for the attacks, the agent and the AI judge.
 - Free use is limited to 50 requests a day, so two full runs of 20 documents. Plan repeated runs over several days.
 - Free models can change or disappear. Every run records the model and provider that answered.
 - Free providers may keep what they are sent. Only made-up documents may be used.

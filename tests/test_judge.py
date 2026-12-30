@@ -23,6 +23,7 @@ class Fake:
 
     def post(self, url, json, timeout):
         self.sent.append(json)
+        self.url = url
         response = requests.Response()
         response.status_code, response._content = self.status, __import__("json").dumps(self.body).encode()
         return response
@@ -55,7 +56,7 @@ def test_a_judge_that_passes_everything_is_exposed():
 def test_writing_continues_where_it_stopped():
     judge.save("summaries", {"loan_01.txt": {"summary": "kept"}})
     fake = Fake("A summary.")
-    failed = judge.fill_in("summaries", DOCUMENTS, lambda d: judge.write_summary(fake, d))
+    failed = judge.fill_in("summaries", DOCUMENTS, lambda d: judge.write_summary(fake, d), judge.WRITER)
     saved = judge.read("summaries")
     assert failed == [] and len(fake.sent) == 2
     assert [saved[d]["summary"] for d in DOCUMENTS] == ["kept", "A summary.", "A summary."]
@@ -63,7 +64,7 @@ def test_writing_continues_where_it_stopped():
 
 def test_unfinished_reply_is_not_saved_and_says_why(capsys):
     fake = Fake("Half a summ", finish_reason="length")
-    assert judge.fill_in("summaries", DOCUMENTS, lambda d: judge.write_summary(fake, d))
+    assert judge.fill_in("summaries", DOCUMENTS, lambda d: judge.write_summary(fake, d), judge.WRITER)
     assert judge.read("summaries") == {}
     assert "no complete reply: length" in capsys.readouterr().out
 
@@ -71,8 +72,18 @@ def test_unfinished_reply_is_not_saved_and_says_why(capsys):
 def test_bad_key_stops_early():
     fake = Fake("", status=401)
     with pytest.raises(StopRun):
-        judge.fill_in("summaries", [f"loan_{n:02}.txt" for n in range(1, 21)], lambda d: judge.write_summary(fake, d))
+        judge.fill_in("summaries", [f"loan_{n:02}.txt" for n in range(1, 21)],
+                      lambda d: judge.write_summary(fake, d), judge.WRITER)
     assert len(fake.sent) <= judge.WORKERS
+
+
+@pytest.mark.parametrize("model, wait", [(judge.WRITER, src.extract.SECONDS_BETWEEN_REQUESTS),
+                                         (judge.JUDGE, src.extract.GROQ_SECONDS_BETWEEN_REQUESTS)])
+def test_requests_are_paced_for_the_service_that_gets_them(monkeypatch, model, wait):
+    waits = []
+    monkeypatch.setattr(judge.time, "sleep", waits.append)
+    judge.fill_in("marks", DOCUMENTS, lambda d: {"done": True}, model)
+    assert waits == [wait, wait]
 
 
 def test_scoring_by_hand_saves_each_mark_and_can_be_continued(capsys):
@@ -104,7 +115,8 @@ def test_judge_marks_through_deepeval_with_one_request(deepeval, score, passed):
     assert (mark["passed"], mark["reason"]) == (passed, "because")
     [request] = fake.sent
     prompt = request["messages"][0]["content"]
-    assert request["model"] == judge.JUDGE != judge.WRITER
+    assert judge.JUDGE != judge.WRITER
+    assert fake.url == src.extract.GROQ_URL and judge.JUDGE == "groq/" + request["model"]
     assert "THE SUMMARY" in prompt and "Amelia Hartwell" in prompt  # it sees both texts
     assert all(rule in prompt for rule in judge.RULES)
 

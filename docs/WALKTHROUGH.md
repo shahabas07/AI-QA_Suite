@@ -24,7 +24,7 @@ Practise this until you can say it in your own words.
 >
 > Around that I built safeguards: a gate that fails the build if a prompt change makes results
 > worse, a second scorer in SQL that must agree with the first, and a check on whether an AI judge
-> can be trusted. In a trial, that judge approved a summary with the wrong loan amount.
+> can be trusted. In an early trial, one judge approved a summary with the wrong loan amount.
 >
 > My recommendation is not to use the answers without a person checking them, because 20 made-up
 > documents are not enough evidence. Being able to say that, with reasons, is the point.

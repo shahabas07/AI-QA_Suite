@@ -5,7 +5,8 @@
     python -m src.judge mark      the AI judge marks the same summaries, using DeepEval
     python -m src.judge agree     compare the judge's marks with yours
 
-"write" and "mark" use one free request per document. Every step saves as it goes and
+"write" uses one free OpenRouter request per document, and "mark" one free Groq request
+(GROQ_API_KEY in .env). Every step saves as it goes and
 continues where it stopped. "agree" shows nothing until you have marked every summary,
 so the judge's opinion cannot influence yours. The judge is a different model from the
 writer, because a model may go easy on its own work.
@@ -20,14 +21,11 @@ import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
-import requests
-from dotenv import load_dotenv
-
-from src.extract import (DOCUMENTS, EFFORT, MAX_TOKENS, PROMPTS, RETRY_WAIT, ROOT,
-                         SECONDS_BETWEEN_REQUESTS, WORKERS, StopRun, send)
+from src.extract import (DOCUMENTS, EFFORT, PROMPTS, ROOT, WORKERS, StopRun, connect,
+                         max_tokens, retry_wait, seconds_between_requests, send)
 
 WRITER = "liquid/lfm-3-1.7b:free"
-JUDGE = "nvidia/nemotron-3.5-super-vl:free"
+JUDGE = "groq/openai/gpt-oss-20b"
 FOLDER = ROOT / "judge"
 
 # You and the judge follow the same rules.
@@ -56,11 +54,11 @@ def document_text(name):
 
 def ask(session, model, messages, **settings):
     """Return the model's reply as text. Raises ValueError if it gave no complete reply."""
-    body = {"model": model, "max_tokens": MAX_TOKENS, "temperature": 0, "reasoning": {"effort": EFFORT},
+    body = {"model": model, "max_tokens": max_tokens(model), "temperature": 0, "reasoning": {"effort": EFFORT},
             "provider": {"require_parameters": True}, "messages": messages, **settings}
     reply, problem = send(session, body)
     if reply is None:
-        time.sleep(RETRY_WAIT)
+        time.sleep(retry_wait(model))
         reply, problem = send(session, body)
     if reply is None:
         raise ValueError(problem)
@@ -71,8 +69,10 @@ def ask(session, model, messages, **settings):
     return text
 
 
-def fill_in(name, documents, work):
-    """Save work(document) for each document that has no entry yet. Return those that failed."""
+def fill_in(name, documents, work, model):
+    """Save work(document) for each document that has no entry yet. Return those that failed.
+
+    "model" is the one that work() calls. It sets how fast the requests are sent."""
     done, failed = read(name), []
     todo = [document for document in documents if document not in done]
     lock, stopped = threading.Lock(), threading.Event()
@@ -80,7 +80,7 @@ def fill_in(name, documents, work):
     def paced(document):
         with lock:
             if document != todo[0] and not stopped.is_set():
-                time.sleep(SECONDS_BETWEEN_REQUESTS)
+                time.sleep(seconds_between_requests(model))
         if stopped.is_set():
             return None
         try:
@@ -120,7 +120,7 @@ def mark_summary(session, document, summary):
     from deepeval.models import DeepEvalBaseLLM
     from deepeval.test_case import LLMTestCase, SingleTurnParams
 
-    class OpenRouterJudge(DeepEvalBaseLLM):
+    class Judge(DeepEvalBaseLLM):
         def load_model(self):
             return self
 
@@ -137,7 +137,7 @@ def mark_summary(session, document, summary):
             return self.generate(prompt, schema)
 
     metric = GEval(
-        name="Faithful and complete", evaluation_steps=RULES, model=OpenRouterJudge(JUDGE),
+        name="Faithful and complete", evaluation_steps=RULES, model=Judge(JUDGE),
         evaluation_params=[SingleTurnParams.INPUT, SingleTurnParams.ACTUAL_OUTPUT],
         strict_mode=True, async_mode=False)  # strict: the score is 1 or 0, nothing between
     metric.measure(LLMTestCase(input=document_text(document), actual_output=summary),
@@ -215,18 +215,14 @@ def main():
         print_agreement(human, judge)
         return
 
-    load_dotenv(ROOT / ".env")
-    key = os.getenv("OPENROUTER_API_KEY")
-    if not key:
-        sys.exit("No API key found. Add OPENROUTER_API_KEY=your-key to .env and save the file.")
-    session = requests.Session()
-    session.headers["Authorization"] = f"Bearer {key}"
     try:
         if args.step == "write":
-            failed = fill_in("summaries", documents, lambda d: write_summary(session, d))
+            session = connect(WRITER)
+            failed = fill_in("summaries", documents, lambda d: write_summary(session, d), WRITER)
         else:
+            session = connect(JUDGE)
             failed = fill_in("judge_scores", [d for d in documents if d in summaries],
-                             lambda d: mark_summary(session, d, summaries[d]["summary"]))
+                             lambda d: mark_summary(session, d, summaries[d]["summary"]), JUDGE)
     except StopRun as problem:
         sys.exit(str(problem))
     except ModuleNotFoundError:
