@@ -29,4 +29,4 @@ jobs:
           python-version: "3.12"
       - run: pip install -r requirements-judge.txt
       # Only tests that need no API key. The live model runs in quality-gate.yml.
-      - run: pytest tests/test_setup.py tests/test_documents.py tests/test_labels.py tests/test_extract.py tests/test_score.py tests/test_database.py tests/test_gate.py tests/test_compare.py tests/test_judge.py tests/test_security.py tests/test_trace.py -v -rs
+      - run: pytest -v -rs

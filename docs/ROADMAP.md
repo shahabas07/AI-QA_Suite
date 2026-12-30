@@ -11,19 +11,16 @@ without notes.
 2. Walk through what changed and why.
 3. Commit and push only after the owner understands it and approves.
 
-**Status:** step 1 is done and CI is green. Step 2 is built and merged.
-Step 3 has an AI-drafted answer key that the owner has reviewed by hand; a sample
-is still to be rechecked a day later. Step 4 is built
-and has produced output for all 20 documents. Step 5 has a tested scorer and one
-run each of two models; it needs more runs before a baseline is saved. Step 6 is
-built: SQL and Python agree on those two runs. Step 7's gate is built and tested on
-simulated runs; it needs the baseline and one real failure. Step 8 can compare
-saved runs, but naming a winner needs three runs of each model. Step 9's
-judge is built, but the summaries, the hand scores and the judge's marks are still to
-come. Step 10's defences are built
-and tested; the attacks still have to be run against the model. Step 11 can trace
-a failure in the terminal; sending to a real Langfuse project is still to be tried.
-The restructure below is still to do.
+**Status:** steps 1 to 4 and 6 are done. The code and pages for the other steps are
+built, and these live results are still to come:
+
+- Step 5: two more runs of the small model, for the baseline.
+- Step 7: one run with the worse prompt, which the gate must fail.
+- Step 8: two more runs of Nemotron, to name a winner.
+- Step 9: the summaries, the hand scores and the judge's marks.
+- Step 10: the attacks, with both prompts.
+- Step 11: one run sent to a real Langfuse project (optional: the terminal trace works).
+- Steps 12 and 13: final numbers in the test plan, README and walkthrough.
 
 ## Steps
 
@@ -66,24 +63,11 @@ CTF practice runs alongside.
 - Agent evaluation added as an option.
 - Security moved ahead of the API service and RAGAS.
 
-## Restructure (planned, not done yet)
+## Restructure (done in step 13)
 
-The original suite tests AI-generated code, a different task from this plan. It
-will be removed from this branch as a separate change, after step 1 is approved.
-The original version stays on `main` until this branch is merged, and in Git
-history after that.
-
-| Now | Change |
-|---|---|
-| `tests/test_ai_generator.py` | Remove |
-| `prompts.json`, `positivePrompts.json`, `NegativePrompts.json`, `ExpectationPrompts.json` | Remove |
-| `utils/api_client.py` (OpenRouter) | Remove; replaced by `src/extract.py` in step 4 |
-| `README.md` | Rewrite for the loan document evaluator |
-| `requirements.txt` | Drop unused packages |
-| `.github/workflows/ping.yml` | Removed in step 2: no longer needed, and failing |
-
-Ideas worth reusing: calling the model once per session, and keeping prompts in
-files.
+The original suite tested AI-generated code, a different task from this plan. Its
+test, prompt files, API client and README were removed or replaced. All of it is
+still in the Git history.
 
 ## Lessons from the original suite
 
