@@ -66,7 +66,8 @@ def show(report, name, label):
     print(f"\nCALL\n  Run started     {report['started']}\n  Sent            {record.get('sent_at') or 'not recorded'}")
     print(f"  Call ID         {record.get('reply_id') or 'not recorded'}\n  Answered by     {record.get('served_by')}")
     print(f"  Prompt          {report['prompt']} ({report['prompt_sha256']})\n  Effort          {report['effort']}")
-    print(f"  Result          {record['status']} after {record.get('attempts')} attempt(s), {record['seconds']} seconds")
+    print(f"  Result          {record['status']} after {record.get('attempts')} attempt(s), "
+          f"{record['seconds']} seconds")
     print(f"  Tokens          {record['input_tokens']} in, {record['output_tokens']} out")
     for warning in call["warnings"]:
         print(f"  WARNING: {warning}")

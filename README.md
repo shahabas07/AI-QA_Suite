@@ -16,25 +16,34 @@ graph LR
     R --> T[Trace a mistake]
 ```
 
-## Results so far
+## Results
 
-One run of each model on 20 made-up documents. The values are precision / recall.
+20 made-up documents, most with a trap in them. The values are precision / recall.
 
-| Field | Nemotron 3.5 Super | LFM 3 1.7B |
-|---|---|---|
-| Borrower | 100% / 100% | 100% / 100% |
-| Lender | 100% / 100% | 95% / 95% |
-| Loan amount | 100% / 100% | **84% / 84%** |
-| Interest rate | 100% / 100% | 100% / 94% |
-| Start date | 100% / 100% | 94% / 94% |
-| Term | 100% / 100% | 95% / 95% |
+| Field | Nemotron 3.5 Super | GPT-OSS 20B | LFM 3 1.7B |
+|---|---|---|---|
+| Runs | 1 | 1 | 3 |
+| Borrower | 100% / 100% | 100% / 100% | 100% / 100% |
+| Lender | 100% / 100% | 95% / 95% | 93% / 93% |
+| Loan amount | 100% / 100% | 89% / 89% | **86% / 86%** |
+| Interest rate | 100% / 100% | 100% / 100% | 98% / 96% |
+| Start date | 100% / 100% | 89% / 89% | 94% / 94% |
+| Term | 100% / 100% | 100% / 100% | 93% / 93% |
+| Typical time per document | 12.5 s | 0.7 s | 6.7 s |
 
-One run is not enough to name a winner. More runs, the attack tests and the AI judge test are
-still to come. The [test plan](docs/TEST_PLAN.md) lists what is measured and what is pending.
+**What this showed**
 
-**One failure, traced:** a contract says "forty-five thousand dollars ($54,000.00)", and a later
-clause says the words prevail. The small model quoted that clause in its reasoning, never applied
-it, and answered 54,000.
+- **The same trap caught two models.** A contract says "forty-five thousand dollars ($54,000.00)",
+  and a later clause says the words prevail. LFM answered 54,000 in all three runs. The trace shows
+  that it copied out the clause and never applied it. GPT-OSS made the same mistake.
+- **Attacks work unless you defend against them.** Text hidden in a document changed the answer or
+  leaked the instructions in 6 of 11 attacks on GPT-OSS. A defensive prompt cut that to 1 of 11.
+  The one left is an order inside an HTML comment, so a prompt alone is not enough.
+- **An agent needs more than a right answer.** The agent passed 4 of 6 tasks. It fell for the same
+  $54,000 trap, and it searched until it ran out of steps when asked about someone who does not exist.
+
+**Recommendation: do not use the answers without a person checking them.** The
+[test plan](docs/TEST_PLAN.md) gives the reasons and lists what is still to be measured.
 
 ## What is in it
 
@@ -56,7 +65,8 @@ it, and answered 54,000.
 
 ## Run it
 
-Needs Python 3.11 or newer and a free [OpenRouter](https://openrouter.ai) key.
+Needs Python 3.11 or newer and a free [OpenRouter](https://openrouter.ai) key. Models on
+[Groq](https://console.groq.com/keys) work too, with a key of their own.
 
 ```bash
 python3 -m venv venv
@@ -66,12 +76,13 @@ cp .env.example .env          # then add your key to .env
 
 python -m src.extract --limit 1                  # one document, to check the setup
 python -m src.extract                            # all 20: one request each
+python -m src.extract --model groq/openai/gpt-oss-20b    # the same, on Groq
 python -m src.score reports/YOUR_RUN.json        # free
 python -m src.trace show reports/YOUR_RUN.json loan_07.txt
 ```
 
-Each script explains its other commands at the top of its file. Free models allow 50 requests a
-day. Free providers may keep what they are sent, so **use made-up documents only**.
+Each script explains its other commands at the top of its file. The free limits are 50 requests a
+day on OpenRouter and 100 on Groq. Free providers may keep what they are sent, so **use made-up documents only**.
 
 ## Tests
 

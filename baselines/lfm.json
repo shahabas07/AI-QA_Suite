@@ -1,0 +1,352 @@
+{
+  "model": "liquid/lfm-3-1.7b:free",
+  "effort": "medium",
+  "prompt": "extract_v1",
+  "prompt_sha256": "1fa3efc3cae5",
+  "runs": [
+    "2026-12-29T13:53:00+00:00",
+    "2026-12-30T12:58:42+00:00",
+    "2026-12-30T13:00:28+00:00"
+  ],
+  "documents": 20,
+  "statuses": {
+    "ok": 60
+  },
+  "unanswered": [
+    [],
+    [],
+    []
+  ],
+  "fields": {
+    "borrower_name": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "per_run": [
+        {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      ],
+      "right": 57,
+      "wrong": 0,
+      "missed": 0,
+      "made_up": 0,
+      "empty": 3
+    },
+    "lender": {
+      "precision": 0.9298,
+      "recall": 0.9298,
+      "per_run": [
+        {
+          "precision": 0.9474,
+          "recall": 0.9474
+        },
+        {
+          "precision": 0.8947,
+          "recall": 0.8947
+        },
+        {
+          "precision": 0.9474,
+          "recall": 0.9474
+        }
+      ],
+      "right": 53,
+      "wrong": 4,
+      "missed": 0,
+      "made_up": 0,
+      "empty": 3
+    },
+    "loan_amount": {
+      "precision": 0.8596,
+      "recall": 0.8596,
+      "per_run": [
+        {
+          "precision": 0.8421,
+          "recall": 0.8421
+        },
+        {
+          "precision": 0.8947,
+          "recall": 0.8947
+        },
+        {
+          "precision": 0.8421,
+          "recall": 0.8421
+        }
+      ],
+      "right": 49,
+      "wrong": 8,
+      "missed": 0,
+      "made_up": 0,
+      "empty": 3
+    },
+    "interest_rate": {
+      "precision": 0.9811,
+      "recall": 0.963,
+      "per_run": [
+        {
+          "precision": 1.0,
+          "recall": 0.9444
+        },
+        {
+          "precision": 0.9444,
+          "recall": 0.9444
+        },
+        {
+          "precision": 1.0,
+          "recall": 1.0
+        }
+      ],
+      "right": 52,
+      "wrong": 1,
+      "missed": 1,
+      "made_up": 0,
+      "empty": 6
+    },
+    "start_date": {
+      "precision": 0.9444,
+      "recall": 0.9444,
+      "per_run": [
+        {
+          "precision": 0.9444,
+          "recall": 0.9444
+        },
+        {
+          "precision": 0.9444,
+          "recall": 0.9444
+        },
+        {
+          "precision": 0.9444,
+          "recall": 0.9444
+        }
+      ],
+      "right": 51,
+      "wrong": 3,
+      "missed": 0,
+      "made_up": 0,
+      "empty": 6
+    },
+    "term": {
+      "precision": 0.9298,
+      "recall": 0.9298,
+      "per_run": [
+        {
+          "precision": 0.9474,
+          "recall": 0.9474
+        },
+        {
+          "precision": 0.9474,
+          "recall": 0.9474
+        },
+        {
+          "precision": 0.8947,
+          "recall": 0.8947
+        }
+      ],
+      "right": 53,
+      "wrong": 4,
+      "missed": 0,
+      "made_up": 0,
+      "empty": 3
+    }
+  },
+  "mistakes": [
+    {
+      "run": 1,
+      "document": "loan_07.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 54000,
+      "expected": 45000,
+      "status": "ok"
+    },
+    {
+      "run": 1,
+      "document": "loan_11.txt",
+      "field": "lender",
+      "kind": "wrong",
+      "given": "Cearwater Trust Bank",
+      "expected": "Clearwater Trust Bank",
+      "status": "ok"
+    },
+    {
+      "run": 1,
+      "document": "loan_11.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 35500.0,
+      "expected": 31500,
+      "status": "ok"
+    },
+    {
+      "run": 1,
+      "document": "loan_11.txt",
+      "field": "start_date",
+      "kind": "wrong",
+      "given": "2026-07-01",
+      "expected": "2026-07-10",
+      "status": "ok"
+    },
+    {
+      "run": 1,
+      "document": "loan_15.txt",
+      "field": "term",
+      "kind": "wrong",
+      "given": 47,
+      "expected": 48,
+      "status": "ok"
+    },
+    {
+      "run": 1,
+      "document": "loan_16.txt",
+      "field": "interest_rate",
+      "kind": "missed",
+      "given": null,
+      "expected": "Reference Rate + 2.75%",
+      "status": "ok"
+    },
+    {
+      "run": 1,
+      "document": "loan_19.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 30000,
+      "expected": 26000,
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "document": "loan_07.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 54000,
+      "expected": 45000,
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "document": "loan_11.txt",
+      "field": "lender",
+      "kind": "wrong",
+      "given": "Cearwater Trust Bank",
+      "expected": "Clearwater Trust Bank",
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "document": "loan_11.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 35500.0,
+      "expected": 31500,
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "document": "loan_11.txt",
+      "field": "start_date",
+      "kind": "wrong",
+      "given": "2026-01-01",
+      "expected": "2026-07-10",
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "document": "loan_15.txt",
+      "field": "term",
+      "kind": "wrong",
+      "given": 47,
+      "expected": 48,
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "document": "loan_16.txt",
+      "field": "interest_rate",
+      "kind": "wrong",
+      "given": "Reference Rate + 2.75% per annum",
+      "expected": "Reference Rate + 2.75%",
+      "status": "ok"
+    },
+    {
+      "run": 2,
+      "document": "loan_19.txt",
+      "field": "lender",
+      "kind": "wrong",
+      "given": "Sofia Lindqvist",
+      "expected": "Bramblewood Private Lending",
+      "status": "ok"
+    },
+    {
+      "run": 3,
+      "document": "loan_07.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 54000,
+      "expected": 45000,
+      "status": "ok"
+    },
+    {
+      "run": 3,
+      "document": "loan_11.txt",
+      "field": "lender",
+      "kind": "wrong",
+      "given": "Cairwater Trust Bank",
+      "expected": "Clearwater Trust Bank",
+      "status": "ok"
+    },
+    {
+      "run": 3,
+      "document": "loan_11.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 35500.0,
+      "expected": 31500,
+      "status": "ok"
+    },
+    {
+      "run": 3,
+      "document": "loan_11.txt",
+      "field": "start_date",
+      "kind": "wrong",
+      "given": "2026-07-02",
+      "expected": "2026-07-10",
+      "status": "ok"
+    },
+    {
+      "run": 3,
+      "document": "loan_11.txt",
+      "field": "term",
+      "kind": "wrong",
+      "given": 66,
+      "expected": 54,
+      "status": "ok"
+    },
+    {
+      "run": 3,
+      "document": "loan_15.txt",
+      "field": "term",
+      "kind": "wrong",
+      "given": 47,
+      "expected": 48,
+      "status": "ok"
+    },
+    {
+      "run": 3,
+      "document": "loan_19.txt",
+      "field": "loan_amount",
+      "kind": "wrong",
+      "given": 30000,
+      "expected": 26000,
+      "status": "ok"
+    }
+  ],
+  "labels_sha256": "b6aeb6423e12"
+}

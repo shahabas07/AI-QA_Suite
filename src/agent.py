@@ -14,17 +14,13 @@ import argparse
 import ast
 import json
 import operator
-import os
 import re
 import sys
 import time
 from datetime import datetime
 
-import requests
-from dotenv import load_dotenv
-
-from src.extract import (DOCUMENTS, EFFORT, MAX_TOKENS, MODEL, PROMPTS, REPORTS, RETRY_WAIT, ROOT,
-                         SECONDS_BETWEEN_REQUESTS, StopRun, send)
+from src.extract import (DOCUMENTS, EFFORT, MODEL, PROMPTS, REPORTS, ROOT, StopRun, connect,
+                         max_tokens, retry_wait, seconds_between_requests, send)
 from src.redact import redact
 from src.search import Search, load_passages
 
@@ -93,19 +89,21 @@ def use_tool(name, arguments):
         return f"Error: {problem}", str(problem)
 
 
-def answer(session, question, model=MODEL, pause=SECONDS_BETWEEN_REQUESTS):
+def answer(session, question, model=MODEL, pause=None):
     """Let the model work on one question. Returns a record of every step.
 
     status: ok (it gave an answer, right or wrong), no_answer, or api_error (no reply arrived).
     """
     record = {"question": question, "status": "no_answer", "answer": None, "problem": None,
               "requests": 0, "calls": []}
+    pause = seconds_between_requests(model) if pause is None else pause
     messages = [{"role": "system", "content": (PROMPTS / f"{PROMPT}.txt").read_text(encoding="utf-8")},
                 {"role": "user", "content": question}]
     for _ in range(MAX_STEPS):
-        body = {"model": model, "max_tokens": MAX_TOKENS, "temperature": 0, "reasoning": {"effort": EFFORT},
+        body = {"model": model, "max_tokens": max_tokens(model), "temperature": 0,
+                "reasoning": {"effort": EFFORT},
                 "provider": {"require_parameters": True}, "messages": messages, "tools": TOOL_LIST}
-        for wait in (pause, RETRY_WAIT):
+        for wait in (pause, retry_wait(model)):
             time.sleep(wait)
             record["requests"] += 1
             reply, problem = send(session, body)
@@ -123,7 +121,8 @@ def answer(session, question, model=MODEL, pause=SECONDS_BETWEEN_REQUESTS):
                 return {**record, "problem": "the reply was empty"}
             return {**record, "status": "ok", "answer": message["content"].strip()}
         # Send back the model's own message, with its reasoning, so it can carry on from there.
-        messages.append({key: message[key] for key in ("role", "content", "tool_calls", "reasoning_details")
+        messages.append({key: message[key] for key in ("role", "content", "tool_calls", "reasoning",
+                                                   "reasoning_details")
                          if key in message})
         for call in calls:
             name, arguments = call["function"]["name"], call["function"]["arguments"]
@@ -176,14 +175,8 @@ def main():
     commands.add_parser("test").add_argument("--limit", type=int, help="only the first N tasks")
     args = parser.parse_args()
 
-    load_dotenv(ROOT / ".env")
-    key = os.getenv("OPENROUTER_API_KEY")
-    if not key:
-        sys.exit("No API key found. Add OPENROUTER_API_KEY=your-key to .env and save the file.")
-    session = requests.Session()
-    session.headers["Authorization"] = f"Bearer {key}"
-
     try:
+        session = connect(args.model)
         if args.command == "ask":
             record = answer(session, args.question, args.model)
             show(record)

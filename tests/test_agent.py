@@ -21,7 +21,7 @@ def reply(*calls, text=None, reason=None):
 @pytest.fixture
 def play(monkeypatch):
     """Run the agent against scripted replies. Returns (record, the requests that were sent)."""
-    monkeypatch.setattr(agent, "RETRY_WAIT", 0)
+    monkeypatch.setattr(agent, "retry_wait", lambda model: 0)
 
     def run(*replies, question="?"):
         script, sent = iter(replies), []

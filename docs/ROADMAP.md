@@ -11,17 +11,13 @@ without notes.
 2. Walk through what changed and why.
 3. Commit and push only after the owner understands it and approves.
 
-**Status:** steps 1 to 4 and 6 are done. The code and pages for the other steps are
-built, and these live results are still to come:
+**Status:** everything is built, and steps 1 to 6 are done. These live results are still to come:
 
-- Step 5: two more runs of the small model, for the baseline.
 - Step 7: one run with the worse prompt, which the gate must fail.
-- Step 8: two more runs of Nemotron, to name a winner.
+- Step 8: two more runs of Nemotron and of GPT-OSS, to name a winner.
 - Step 9: the summaries, the hand scores and the judge's marks.
-- Step 10: the attacks, with both prompts.
 - Step 11: one run sent to a real Langfuse project (optional: the terminal trace works).
-- Steps 12 and 13: final numbers in the test plan, README and walkthrough.
-- Optional agent: its six tasks, run with a real model.
+- Step 12: the pending rows in the test plan.
 
 ## Steps
 
@@ -50,7 +46,8 @@ CTF practice runs alongside.
 - Free models on OpenRouter, because the project has no API budget. The Claude API needs paid credits, which a Claude Pro plan does not include.
 - Start with NVIDIA Nemotron 3.5 Super (`nvidia/nemotron-3.5-super-vl:free`). It supports strict JSON and answered when three other free models, GLM-5.3 included, were too busy.
 - Also score a much smaller model, LFM 3 1.7B (`liquid/lfm-3-1.7b:free`), because Nemotron made no mistakes in its first scored run and a perfect score leaves nothing to improve.
-- Compare the two in step 8.
+- Compare them in step 8.
+- Groq added later for more free requests (100 a day). GPT-OSS 20B runs there, and was used for the attacks and the agent.
 - Free use is limited to 50 requests a day, so two full runs of 20 documents. Plan repeated runs over several days.
 - Free models can change or disappear. Every run records the model and provider that answered.
 - Free providers may keep what they are sent. Only made-up documents may be used.
