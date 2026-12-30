@@ -28,6 +28,8 @@ This will be reviewed when the pending rows below are filled in.
 | Personal data sent to the provider | ID, card, phone and email formats are removed before sending | Works on test cases. Names and addresses are not removed |
 | One customer seeing another's loans | Row-level security in the database | Works in tests, as an example only |
 | An AI judge that misses errors | Its marks are compared with a person's on 20 summaries | Pending. In a trial it passed one planted error |
+| Search that misses the passage with the answer | RAGAS context recall on 14 questions, written by AI | Finds 10 of 14, so it is not reliable enough to answer from |
+| An agent that guesses, or uses the wrong tool | Six tasks that check the tool calls as well as the answer | Pending. The checks work on scripted runs |
 | A failure nobody can explain | Each call can be traced from score to prompt, document and reasoning | Works. Traced a real error to an ignored clause |
 
 ## Proposed conditions for release without checking

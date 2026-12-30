@@ -21,6 +21,7 @@ built, and these live results are still to come:
 - Step 10: the attacks, with both prompts.
 - Step 11: one run sent to a real Langfuse project (optional: the terminal trace works).
 - Steps 12 and 13: final numbers in the test plan, README and walkthrough.
+- Optional agent: its six tasks, run with a real model.
 
 ## Steps
 
@@ -40,8 +41,8 @@ built, and these live results are still to come:
 | 12 | Test plan and release recommendation | Someone else could decide from the page | What risk remains? |
 | 13 | README, resume bullet, two-minute walkthrough | It can be explained without notes | Why this metric, threshold and tool? |
 
-Optional, once the steps above are solid: a FastAPI service with Postman tests,
-retrieval scored with RAGAS, or a small agent with tool-call checks.
+Optional, all three built: a FastAPI service with Postman tests, retrieval scored
+with RAGAS, and a small agent with tool-call checks.
 CTF practice runs alongside.
 
 ## Model choice

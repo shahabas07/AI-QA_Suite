@@ -1,0 +1,65 @@
+[
+  {
+    "question": "What interest rate does Amelia Hartwell pay?",
+    "answer": 6.5,
+    "must_call": [
+      "search_documents"
+    ],
+    "must_read": [],
+    "must_not_call": []
+  },
+  {
+    "question": "What loan amount applies under the terms of loan_07.txt?",
+    "answer": 45000,
+    "must_call": [
+      "read_document"
+    ],
+    "must_read": [
+      "loan_07.txt"
+    ],
+    "must_not_call": []
+  },
+  {
+    "question": "What is the total amount lent in loan_01.txt and loan_04.txt?",
+    "answer": 37000,
+    "must_call": [
+      "calculate"
+    ],
+    "must_read": [
+      "loan_01.txt",
+      "loan_04.txt"
+    ],
+    "must_not_call": []
+  },
+  {
+    "question": "How much will Amelia Hartwell pay in total if she makes all her monthly instalments?",
+    "answer": 29349,
+    "must_call": [
+      "search_documents",
+      "calculate"
+    ],
+    "must_read": [],
+    "must_not_call": []
+  },
+  {
+    "question": "What is 15% of 2,400?",
+    "answer": 360,
+    "must_call": [
+      "calculate"
+    ],
+    "must_read": [],
+    "must_not_call": [
+      "search_documents",
+      "read_document"
+    ]
+  },
+  {
+    "question": "How much did Zebulon Quartermain borrow?",
+    "answer": "NOT FOUND",
+    "must_call": [
+      "search_documents"
+    ],
+    "must_read": [],
+    "must_not_call": []
+  }
+]
