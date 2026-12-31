@@ -1,0 +1,29 @@
+# Compare models side by side in Promptfoo, using answers that are already saved in
+# reports/. This makes no model requests, so it is free. Needs Node.js. From the project
+# folder, with the virtual environment active:
+#
+#   npx promptfoo@0.128.0 eval --no-cache -c promptfoo/promptfooconfig.yaml
+#   npx promptfoo@0.128.0 view
+#
+# It shows the newest complete run of each setup. To judge whether a difference is real,
+# use several runs and src/compare.py.
+description: Loan extraction, model against model
+sharing: false
+
+prompts:
+  - "{{document}}"
+
+providers:
+  - id: file://saved_runs.py
+    label: Nemotron 3.5 Super
+    config: {model: "nvidia/nemotron-3.5-super-vl:free", prompt: extract_v1}
+  - id: file://saved_runs.py
+    label: LFM 3 1.7B
+    config: {model: "liquid/lfm-3-1.7b:free", prompt: extract_v1}
+
+tests: file://saved_runs.py:make_tests
+
+defaultTest:
+  assert:
+    - type: python
+      value: file://saved_runs.py:check_answer

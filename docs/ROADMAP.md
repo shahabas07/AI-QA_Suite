@@ -11,13 +11,13 @@ without notes.
 2. Walk through what changed and why.
 3. Commit and push only after the owner understands it and approves.
 
-**Status:** step 1 is done and CI is green. Step 2 is built and merged.
-Step 3 has an AI-drafted answer key that the owner has reviewed by hand; a sample
-is still to be rechecked a day later. Step 4 is built
-and has produced output for all 20 documents. Step 5 has a tested scorer and one
-run each of two models; it needs more runs before a baseline is saved. Step 6 is
-built: SQL and Python agree on those two runs. The restructure below is still to
-do.
+**Status:** everything is built, and steps 1 to 6 are done. These live results are still to come:
+
+- Step 7: one run with the worse prompt, which the gate must fail.
+- Step 8: two more runs of Nemotron and of GPT-OSS, to name a winner.
+- Step 9: the summaries, the hand scores and the judge's marks.
+- Step 11: one run sent to a real Langfuse project (optional: the terminal trace works).
+- Step 12: the pending rows in the test plan.
 
 ## Steps
 
@@ -37,8 +37,8 @@ do.
 | 12 | Test plan and release recommendation | Someone else could decide from the page | What risk remains? |
 | 13 | README, resume bullet, two-minute walkthrough | It can be explained without notes | Why this metric, threshold and tool? |
 
-Optional, once the steps above are solid: a FastAPI service with Postman tests,
-retrieval scored with RAGAS, or a small agent with tool-call checks.
+Optional, all three built: a FastAPI service with Postman tests, retrieval scored
+with RAGAS, and a small agent with tool-call checks.
 CTF practice runs alongside.
 
 ## Model choice
@@ -46,7 +46,8 @@ CTF practice runs alongside.
 - Free models on OpenRouter, because the project has no API budget. The Claude API needs paid credits, which a Claude Pro plan does not include.
 - Start with NVIDIA Nemotron 3.5 Super (`nvidia/nemotron-3.5-super-vl:free`). It supports strict JSON and answered when three other free models, GLM-5.3 included, were too busy.
 - Also score a much smaller model, LFM 3 1.7B (`liquid/lfm-3-1.7b:free`), because Nemotron made no mistakes in its first scored run and a perfect score leaves nothing to improve.
-- Compare the two in step 8.
+- Compare them in step 8.
+- Groq added later for more free requests (100 a day). GPT-OSS 20B runs there, and was used for the attacks, the agent and the AI judge.
 - Free use is limited to 50 requests a day, so two full runs of 20 documents. Plan repeated runs over several days.
 - Free models can change or disappear. Every run records the model and provider that answered.
 - Free providers may keep what they are sent. Only made-up documents may be used.
@@ -60,24 +61,11 @@ CTF practice runs alongside.
 - Agent evaluation added as an option.
 - Security moved ahead of the API service and RAGAS.
 
-## Restructure (planned, not done yet)
+## Restructure (done in step 13)
 
-The original suite tests AI-generated code, a different task from this plan. It
-will be removed from this branch as a separate change, after step 1 is approved.
-The original version stays on `main` until this branch is merged, and in Git
-history after that.
-
-| Now | Change |
-|---|---|
-| `tests/test_ai_generator.py` | Remove |
-| `prompts.json`, `positivePrompts.json`, `NegativePrompts.json`, `ExpectationPrompts.json` | Remove |
-| `utils/api_client.py` (OpenRouter) | Remove; replaced by `src/extract.py` in step 4 |
-| `README.md` | Rewrite for the loan document evaluator |
-| `requirements.txt` | Drop unused packages |
-| `.github/workflows/ping.yml` | Removed in step 2: no longer needed, and failing |
-
-Ideas worth reusing: calling the model once per session, and keeping prompts in
-files.
+The original suite tested AI-generated code, a different task from this plan. Its
+test, prompt files, API client and README were removed or replaced. All of it is
+still in the Git history.
 
 ## Lessons from the original suite
 

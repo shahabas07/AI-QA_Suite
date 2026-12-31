@@ -1,0 +1,50 @@
+name: Quality gate
+
+# Runs the real model, using 20 of the 50 free requests a day, so it starts only when
+# something that can change the answers has changed, or by hand from the Actions tab.
+on:
+  pull_request:
+    paths:
+      - "prompts/extract_v1.txt"
+      - "src/extract.py"
+      - "src/fields.py"
+      - "src/redact.py"
+      - "data/documents/**"
+  workflow_dispatch:
+    inputs:
+      prompt:
+        description: "Prompt to test (extract_worse should fail)"
+        default: extract_v1
+
+permissions:
+  contents: read
+
+concurrency: quality-gate  # one at a time, to respect the free limit
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODEL: liquid/lfm-3-1.7b:free
+      PROMPT: ${{ inputs.prompt || 'extract_v1' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      # A malformed reply makes this step fail, but the gate below decides what that means.
+      # If nothing was saved, the gate fails too.
+      - name: Run the model on every document
+        continue-on-error: true
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: python -m src.extract --model "$MODEL" --prompt "$PROMPT" --output reports/new_run.json
+      - name: Compare with the baseline
+        run: python -m src.gate reports/new_run.json baselines/lfm.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: new-run
+          path: reports/new_run.json

@@ -1,0 +1,72 @@
+[
+  {
+    "question": "What interest rate does Amelia Hartwell pay?",
+    "document": "loan_01.txt",
+    "answer_quote": "fixed rate of 6.5% per year"
+  },
+  {
+    "question": "Can Amelia Hartwell repay her loan early?",
+    "document": "loan_01.txt",
+    "answer_quote": "may repay the loan early without penalty"
+  },
+  {
+    "question": "When will Ingrid send the money to Tomas?",
+    "document": "loan_04.txt",
+    "answer_quote": "I will transfer it on 9 February 2026"
+  },
+  {
+    "question": "What is the late payment fee on Priya Venkataraman's loan?",
+    "document": "loan_05.txt",
+    "answer_quote": "A fee of $35.00"
+  },
+  {
+    "question": "What conditions must Marlow Street Bakery meet before the loan starts?",
+    "document": "loan_06.txt",
+    "answer_quote": "certified copy"
+  },
+  {
+    "question": "In the Gareth Llewellyn-Price loan, do words or figures count if they disagree?",
+    "document": "loan_07.txt",
+    "answer_quote": "the words prevail"
+  },
+  {
+    "question": "What is the last day Oluwaseun Adeyemi can withdraw?",
+    "document": "loan_08.txt",
+    "answer_quote": "17/04/2026"
+  },
+  {
+    "question": "How much is the default interest rate for Marcus Thibodeaux?",
+    "document": "loan_09.txt",
+    "answer_quote": "Default interest rate"
+  },
+  {
+    "question": "When were the funds released to Juniper & Slate Interiors?",
+    "document": "loan_10.txt",
+    "answer_quote": "Funds released:"
+  },
+  {
+    "question": "Who collects the payments for the Whitcombe Marine Supplies loan?",
+    "document": "loan_13.txt",
+    "answer_quote": "which collects payments"
+  },
+  {
+    "question": "What did the amendment to Halima Yusuf's loan change the amount to?",
+    "document": "loan_14.txt",
+    "answer_quote": "replaced with GBP 55,000"
+  },
+  {
+    "question": "How long is the warranty on the Redfern Joinery equipment?",
+    "document": "loan_15.txt",
+    "answer_quote": "24 month manufacturer's warranty"
+  },
+  {
+    "question": "How often is the rate reset for Eleni Papadakis?",
+    "document": "loan_16.txt",
+    "answer_quote": "reset on 1 January and 1 July"
+  },
+  {
+    "question": "What is the processing charge for Anirudh Deshpande?",
+    "document": "loan_17.txt",
+    "answer_quote": "processing charge of Rs. 12,500"
+  }
+]

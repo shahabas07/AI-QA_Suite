@@ -1,0 +1,3 @@
+Summarise the loan document in the user message for the borrower, in plain English and at most four sentences.
+
+Say who is lending, the loan amount, the interest rate, the start date and the length of the loan. If the document does not give one of these, say that it is not given. Do not add anything that is not in the document.

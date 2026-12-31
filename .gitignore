@@ -1,5 +1,6 @@
 # Environments
 venv/
+venv-retrieval/
 .env
 
 # Python Caches
@@ -16,3 +17,6 @@ generated_outputs/
 # Test Reports
 reports/*
 !reports/.gitkeep
+
+# DeepEval's local files
+.deepeval/

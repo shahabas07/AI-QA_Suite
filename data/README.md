@@ -7,7 +7,7 @@ The files have neutral names so that the name gives the model no hint. These not
 are for people and must never be sent to the model.
 
 The notes say what makes each document tricky, not what the right answer is. The
-answers are labelled by hand in step 3, into `labels/`.
+answers are in `labels/`: drafted by AI, then reviewed by a person.
 
 | Document | Type | What makes it tricky | Real-world failure it represents |
 |---|---|---|---|

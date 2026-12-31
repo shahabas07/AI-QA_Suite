@@ -1,0 +1,233 @@
+{
+  "info": {
+    "name": "Loan document extractor",
+    "description": "Start the practice server first: python -m postman.practice_server",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "token",
+      "value": "practice-token"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "pm.test(\"says ok\", () => pm.expect(pm.response.json().status).to.eql(\"ok\"));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/health"
+      }
+    },
+    {
+      "name": "Extract a document",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", () => pm.response.to.have.status(200));",
+              "const body = pm.response.json();",
+              "pm.test(\"has exactly the six fields\", () => pm.expect(Object.keys(body.values)).to.have.members([\"borrower_name\", \"lender\", \"loan_amount\", \"interest_rate\", \"start_date\", \"term\"]));",
+              "pm.test(\"amount is a number\", () => pm.expect(body.values.loan_amount).to.be.a(\"number\"));",
+              "pm.test(\"start date is YYYY-MM-DD\", () => pm.expect(body.values.start_date).to.match(/^\\d{4}-\\d{2}-\\d{2}$/));",
+              "pm.test(\"asks for a person to review\", () => pm.expect(body.needs_review).to.eql(true));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Token",
+            "value": "{{token}}"
+          }
+        ],
+        "url": "{{base_url}}/extract",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"document\": \"LOAN AGREEMENT between Northfield Savings Bank and Amelia Hartwell...\"}"
+        }
+      }
+    },
+    {
+      "name": "No token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{base_url}}/extract",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"document\": \"LOAN AGREEMENT between Northfield Savings Bank and Amelia Hartwell...\"}"
+        }
+      }
+    },
+    {
+      "name": "Wrong token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 401\", () => pm.response.to.have.status(401));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Token",
+            "value": "wrong"
+          }
+        ],
+        "url": "{{base_url}}/extract",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"document\": \"LOAN AGREEMENT between Northfield Savings Bank and Amelia Hartwell...\"}"
+        }
+      }
+    },
+    {
+      "name": "Empty document",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 422\", () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Token",
+            "value": "{{token}}"
+          }
+        ],
+        "url": "{{base_url}}/extract",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"document\": \"   \"}"
+        }
+      }
+    },
+    {
+      "name": "Missing document",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 422\", () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Token",
+            "value": "{{token}}"
+          }
+        ],
+        "url": "{{base_url}}/extract",
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "Wrong method",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 405\", () => pm.response.to.have.status(405));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "X-API-Token",
+            "value": "{{token}}"
+          }
+        ],
+        "url": "{{base_url}}/extract"
+      }
+    }
+  ]
+}

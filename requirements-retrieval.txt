@@ -1,0 +1,7 @@
+# Only for scoring the document search with RAGAS (optional step). RAGAS needs other
+# versions of some packages than DeepEval does, so give it an environment of its own:
+#   python3 -m venv venv-retrieval
+#   venv-retrieval/bin/pip install -r requirements-retrieval.txt
+#   venv-retrieval/bin/python -m src.search evaluate
+ragas==0.4.4
+pytest==8.0.0

@@ -147,3 +147,53 @@ def test_bad_key_does_not_use_up_requests_on_the_other_documents(tmp_path):
     with pytest.raises(StopRun):
         run(fake, documents, "extract_v1", tmp_path / "report.json")
     assert len(fake.sent) <= src.extract.WORKERS
+
+
+GROQ = "groq/openai/gpt-oss-20b"
+
+
+def test_groq_gets_the_same_request_under_its_own_names():
+    fake = Fake()
+    fake.post = lambda url, json, timeout: (fake.sent.append((url, json)), answer())[1]
+    assert extract(fake, "a document", "a prompt", GROQ)["status"] == "ok"
+    [(url, body)] = fake.sent
+    assert url.startswith("https://api.groq.com/")
+    assert body["model"] == "openai/gpt-oss-20b" and body["reasoning_effort"] == "medium"
+    assert body["max_completion_tokens"] == 4000 and body["response_format"]["json_schema"]["strict"]
+    assert not {"reasoning", "provider", "max_tokens"} & set(body)
+
+
+@pytest.mark.parametrize("model, sent, not_sent", [
+    (GROQ, "groq-key", "router-key"), ("openai/gpt-oss-20b:free", "router-key", "groq-key")])
+def test_each_key_only_goes_to_its_own_service(monkeypatch, model, sent, not_sent):
+    monkeypatch.setenv("GROQ_API_KEY", "groq-key")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "router-key")
+    headers = str(src.extract.connect(model).headers)
+    assert sent in headers and not_sent not in headers
+
+
+def groq_failure(status, message, left="50", **error):
+    response = http(status, {"error": {"message": message, "type": "fake", **error}})
+    response.headers["x-ratelimit-remaining-requests"] = left
+    return response
+
+
+@pytest.mark.parametrize("reply, message", [
+    (groq_failure(401, "Invalid API Key", code="invalid_api_key"), "GROQ_API_KEY"),
+    (groq_failure(429, "Limit reached", left="0"), "daily limit"),
+    (groq_failure(429, "Limit reached on tokens per day (TPD)"), "daily limit"),
+])
+def test_groq_problems_that_stop_the_run(reply, message):
+    with pytest.raises(StopRun, match=message):
+        extract(Fake(reply), "a document", "a prompt", GROQ)
+
+
+def test_groqs_limit_per_minute_only_means_waiting():
+    fake = Fake(groq_failure(429, "Limit reached on tokens per minute", code="rate_limit_exceeded"), answer())
+    assert extract(fake, "a document", "a prompt", GROQ)["attempts"] == 2
+
+
+def test_a_reply_that_groq_refused_to_pass_on_is_malformed():
+    fake = Fake(groq_failure(400, "Failed", code="json_validate_failed", failed_generation="{oops"))
+    record = extract(fake, "a document", "a prompt", GROQ)
+    assert (record["status"], record["raw_reply"], record["attempts"]) == ("malformed", "{oops", 1)

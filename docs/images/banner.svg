@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" role="img" aria-labelledby="t d" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">AI QA Suite: can you trust an AI to read a loan agreement?</title>
+  <desc id="d">A contract says forty-five thousand dollars in words and $54,000 in figures, and a clause says the words count. The AI answered 54,000. The right answer is 45,000.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1026"/><stop offset=".6" stop-color="#1e1b4b"/><stop offset="1" stop-color="#3b0764"/></linearGradient>
+    <linearGradient id="hot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#67e8f9"/><stop offset="1" stop-color="#c4b5fd"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".45"/></linearGradient>
+    <clipPath id="page"><rect x="690" y="40" width="450" height="250" rx="14"/></clipPath>
+  </defs>
+  <style>
+    .scan { animation: scan 6s ease-in-out infinite }
+    .mark { animation: mark 6s ease infinite }
+    .ai { animation: ai 6s ease infinite }
+    .key { animation: key 6s ease infinite }
+    @keyframes scan { 0% { transform: translateY(-60px) } 45%, 100% { transform: translateY(260px) } }
+    @keyframes mark { 0%, 12% { opacity: 0 } 25%, 95% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes ai { 0%, 45% { opacity: 0 } 52%, 95% { opacity: 1 } 100% { opacity: 0 } }
+    @keyframes key { 0%, 60% { opacity: 0 } 67%, 95% { opacity: 1 } 100% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { .scan { display: none } .mark, .ai, .key { animation: none } }
+  </style>
+  <rect width="1200" height="460" rx="20" fill="url(#bg)"/>
+  <text x="60" y="110" font-size="26" font-weight="600" letter-spacing="5" fill="url(#hot)">AI QA SUITE</text>
+  <text font-size="50" font-weight="800" fill="#ffffff"><tspan x="60" y="180">Can you trust an AI</tspan><tspan x="60" y="240">to read a loan</tspan><tspan x="60" y="300">agreement?</tspan></text>
+  <text font-size="22" fill="#cbd5e1"><tspan x="60" y="356">Three models, 20 tricky contracts, 11 attacks.</tspan><tspan x="60" y="388">Every answer scored. Every mistake traceable.</tspan></text>
+  <rect x="690" y="40" width="450" height="250" rx="14" fill="#f8fafc"/>
+  <text x="716" y="80" font-size="17" font-weight="700" letter-spacing="1" fill="#0f172a">SECURED LOAN AGREEMENT</text>
+  <g class="mark"><rect x="712" y="122" width="262" height="28" rx="5" fill="#bbf7d0"/><rect x="978" y="122" width="122" height="28" rx="5" fill="#fecaca"/><rect x="712" y="237" width="172" height="28" rx="5" fill="#bbf7d0"/></g>
+  <g font-size="19" fill="#1e293b">
+    <text x="716" y="112">1. The Lender will lend the Borrower</text>
+    <text x="716" y="142" textLength="254" lengthAdjust="spacingAndGlyphs">forty-five thousand dollars</text>
+    <text x="984" y="142" textLength="110" lengthAdjust="spacingAndGlyphs">($54,000.00)</text>
+    <text x="716" y="190" fill="#94a3b8">. . .</text>
+    <text x="716" y="227">8. Where words and figures differ,</text>
+    <text x="716" y="257" font-weight="700">the words prevail.</text>
+  </g>
+  <g clip-path="url(#page)"><rect class="scan" x="690" y="40" width="450" height="60" fill="url(#beam)"/></g>
+  <g class="ai"><rect x="690" y="314" width="215" height="100" rx="14" fill="#450a0a" stroke="#f87171" stroke-width="2"/><text x="712" y="348" font-size="18" fill="#fecaca">The AI answered</text><text x="712" y="392" font-size="34" font-weight="800" fill="#ffffff">54,000 ✗</text></g>
+  <g class="key"><rect x="925" y="314" width="215" height="100" rx="14" fill="#052e16" stroke="#4ade80" stroke-width="2"/><text x="947" y="348" font-size="18" fill="#bbf7d0">The right answer</text><text x="947" y="392" font-size="34" font-weight="800" fill="#ffffff">45,000 ✓</text></g>
+</svg>
